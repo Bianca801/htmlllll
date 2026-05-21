@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz C/C++ - Instrucțiuni Alternative</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+            --background-color: #f8f9fa;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .nav-back {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-back:hover {
+            text-decoration: underline;
+        }
+
+        .question-card {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .code-block {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .option-label input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #2980b9;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        .success-box {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .correct {
+            border-color: var(--success-color) !important;
+            background-color: #e8f5e9;
+        }
+
+        .incorrect {
+            border-color: var(--error-color) !important;
+            background-color: #ffebee;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index-central.html" class="nav-back">← Înapoi la Portofoliul Central</a>
+        
+        <header>
+            <h1>Quiz: Instrucțiuni Alternative în C/C++</h1>
+            <p>Testează-ți cunoștințele despre structurile decizionale (<code>if</code>, <code>else</code>, <code>switch</code>).</p>
+        </header>
+
+        <form id="quizForm">
+            <!-- Întrebarea 1 -->
+            <div class="question-card" data-q="1">
+                <div class="question-text">1. Care este rezultatul executării următorului cod C++?</div>
+                <div class="code-block">int x = 10;
+if (x > 5) 
+    x = x + 5;
+else 
+    x = x - 5;
+cout << x;</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q1" value="A"> A) 5</label>
+                    <label class="option-label"><input type="radio" name="q1" value="B"> B) 10</label>
+                    <label class="option-label"><input type="radio" name="q1" value="C"> C) 15</label>
+                </div>
+            </div>
+
+            <!-- Întrebarea 2 -->
+            <div class="question-card" data-q="2">
+                <div class="question-text">2. Ce se întâmplă dacă într-o instrucțiune <code>switch</code> lipsește expresia <code>break</code> la finalul unui caz (case)?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q2" value="A"> A) Programul generează o eroare de compilare.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="B"> B) Execuția continuă automat cu instrucțiunile din următorul caz (fall-through).</label>
+                    <label class="option-label"><input type="radio" name="q2" value="C"> C) Programul se oprește forțat în acel punct.</label>
+                </div>
+            </div>
+
+            <!-- Întrebarea 3 -->
+            <div class="question-card" data-q="3">
+                <div class="question-text">3. Care din următoarele sintaxe reprezintă utilizarea corectă a operatorului ternar (alternativă compactă pentru if-else)?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q3" value="A"> A) conditie ? expresie_adevarat : expresie_fals;</label>
+                    <label class="option-label"><input type="radio" name="q3" value="B"> B) conditie : expresie_adevarat ? expresie_fals;</label>
+                    <label class="option-label"><input type="radio" name="q3" value="C"> C) if (conditie) ? expresie_adevarat : expresie_fals;</label>
+                </div>
+            </div>
+
+            <!-- Întrebarea 4 -->
+            <div class="question-card" data-q="4">
+                <div class="question-text">4. Ce va afișa ecranul în urma rulării secvenței de mai jos?</div>
+                <div class="code-block">int a = 3;
+switch(a) {
+    case 1: cout << "Unu"; break;
+    case 2: cout << "Doi"; break;
+    default: cout << "Altceva";
+}</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q4" value="A"> A) Unu</label>
+                    <label class="option-label"><input type="radio" name="q4" value="B"> B) Doi</label>
+                    <label class="option-label"><input type="radio" name="q4" value="C"> C) Altceva</label>
+                </div>
+            </div>
+
+            <!-- Întrebarea 5 -->
+            <div class="question-card" data-q="5">
+                <div class="question-text">5. Ce valoare de adevăr trebuie să aibă expresia din interiorul instrucțiunii <code>if</code> pentru a se executa blocul atașat acesteia?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q5" value="A"> A) Zero (false)</label>
+                    <label class="option-label"><input type="radio" name="q5" value="B"> B) Diferită de zero (true)</label>
+                    <label class="option-label"><input type="radio" name="q5" value="C"> C) Oricare, blocul se execută oricum</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Trimite Răspunsurile</button>
+        </form>
+
+        <div id="result" class="success-box"></div>
+    </div>
+
+    <script>
+        // Răspunsurile corecte pentru cele 5 întrebări
+        const correctAnswers = {
+            q1: 'C',
+            q2: 'B',
+            q3: 'A',
+            q4: 'C',
+            q5: 'B'
+        };
+
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Oprește reîncărcarea paginii
+            
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+
+            // Resetare stiluri anterioare
+            document.querySelectorAll('.option-label').forEach(label => {
+                label.classList.remove('correct', 'incorrect');
+            });
+
+            // Verificare răspunsuri
+            for (let key in correctAnswers) {
+                const selectedOption = document.querySelector(`input[name="${key}"]:checked`);
+                
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[key]) {
+                        score++;
+                        selectedOption.parentElement.classList.add('correct');
+                    } else {
+                        selectedOption.parentElement.classList.add('incorrect');
+                        // Evidențiază și răspunsul corect ratat
+                        const correctRadio = document.querySelector(`input[name="${key}"][value="${correctAnswers[key]}"]`);
+                        correctRadio.parentElement.classList.add('correct');
+                    }
+                } else {
+                    // Dacă utilizatorul nu a selectat nimic, arătăm doar care era varianta corectă
+                    const correctRadio = document.querySelector(`input[name="${key}"][value="${correctAnswers[key]}"]`);
+                    correctRadio.parentElement.classList.add('correct');
+                }
+            }
+
+            // Afișare rezultat final
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `Ai obținut ${score} din ${totalQuestions} puncte! (${Math.round((score/totalQuestions)*100)}%)`;
+            
+            // Scroll automat către rezultate
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
